@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sobreritualia — Tienda de música física</title>
+    <style>
+      :root {
+        --bg: #0b0b0b;
+        --card: #111;
+        --accent: #c60b0b;
+        --accent-2: #8b0000;
+        --muted: #cfcfcf;
+      }
+      * {
+        box-sizing: border-box;
+        font-family: Inter, system-ui, Arial, sans-serif;
+      }
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #070707, #0b0b0b);
+        color: var(--muted);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 18px;
+      }
+
+      header.site-header {
+        background: #070707;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 0;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo img {
+        height: 44px;
+        width: auto;
+        border-radius: 50%;
+      }
+      .logo h1 {
+        font-size: 18px;
+        margin: 0;
+        color: var(--accent);
+      }
+
+      .search-wrap {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+      }
+      form.search {
+        width: 60%;
+        max-width: 620px;
+        display: flex;
+      }
+      input.search-input {
+        flex: 1;
+        padding: 10px 12px;
+        border-radius: 6px 0 0 6px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: #111;
+        color: var(--muted);
+      }
+      button.search-btn {
+        background: var(--accent);
+        border: none;
+        padding: 0 14px;
+        border-radius: 0 6px 6px 0;
+        color: white;
+        cursor: pointer;
+      }
+
+    /* --- ICONOS DEL HEADER --- */
+.icon-btn {
+  background: transparent;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: #fff;
+  transition: 0.3s ease;
+  font-weight: bold;
+}
+
+.icon-btn:hover {
+  transform: scale(1.2);
+  color: #ffcccc;
+}
+
+
+      /* Categories menu */
+      nav.categories {
+        display: flex;
+        gap: 14px;
+        padding: 10px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.02);
+      }
+      nav.categories a {
+        padding: 8px 12px;
+        border-radius: 6px;
+        color: var(--muted);
+      }
+      nav.categories a.active {
+        background: rgba(198, 11, 11, 0.12);
+        color: var(--accent);
+      }
+
+      main {
+        padding: 22px 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 18px;
+      }
+
+      /* Products */
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        background: linear-gradient(180deg, #0f0f0f, #0b0b0b);
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        padding: 12px;
+        border-radius: 8px;
+      }
+      .product-img {
+        height: 140px;
+        background: #0a0a0a;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+      }
+      .product-title {
+        font-weight: 600;
+        margin: 6px 0;
+      }
+      .product-meta {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .price {
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .btn {
+        background: var(--accent);
+        border: none;
+        padding: 8px 10px;
+        border-radius: 6px;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      /* Cart drawer */
+      .cart-drawer {
+        position: fixed;
+        right: 0;
+        top: 0;
+        height: 100vh;
+        width: 360px;
+        background: #0b0b0b;
+        border-left: 1px solid rgba(255, 255, 255, 0.03);
+        transform: translateX(100%);
+        transition: transform 0.28s;
+        z-index: 60;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+      }
+      .cart-drawer.open {
+        transform: translateX(0);
+      }
+      .cart-items {
+        flex: 1;
+        overflow: auto;
+        margin-top: 8px;
+      }
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 0;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.02);
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        form.search {
+          width: 100%;
+        }
+        .cart-drawer {
+          width: 100%;
+        }
+      }
+
+      footer {
+        padding: 22px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.03);
+        text-align: center;
+        color: #777;
+      }
+
+      /* small helpers */
+      .muted {
+        color: #9a9a9a;
+        font-size: 13px;
+      }
+    .modal-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #1a1a1a;
+  padding: 25px;
+  border-radius: 10px;
+  width: 350px;
+  color: white;
+}
+
+.modal input {
+  width: 95%;
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 6px;
+  border: none;
+}
+
+.modal button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  border: none;
+  background: #b00000;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.close-btn {
+  background: #555 !important;
+}
+  
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container topbar">
+        <div class="logo">
+          <!-- Placeholder logo SVG in red/black theme -->
+            <img src="imagenes/logo.png" alt="imgLogo">
+             
+            
+            <rect width="100" height="100" fill="#0b0b0b" />
+            <circle cx="30" cy="50" r="20" fill="#c60b0b" />
+            <rect x="50" y="25" width="36" height="50" rx="6" fill="#c60b0b" />
+          </svg>
+          <h1>Sobreritualia</h1>
+        </div>
+
+        <div class="search-wrap">
+          <form
+            id="searchForm"
+            class="search"
+            role="search"
+            aria-label="Buscar productos"
+          >
+            <input
+              id="searchInput"
+              class="search-input"
+              type="search"
+              placeholder="Buscar vinilos, CDs, guitarras..."
+            />
+            <button class="search-btn" aria-label="Buscar">Buscar</button>
+          </form>
+        </div>
+
+        <div class="icons">
+          <button id="accountBtn" class="icon-btn" title="Cuenta">👤</button>
+          <button id="favBtn" class="icon-btn" title="Favoritos">❤</button>
+          <button id="cartBtn" class="icon-btn" title="Carrito">
+            🛒 <span id="cartCount" style="margin-left: 6px">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="container">
+        <nav class="categories" aria-label="Categorías">
+          <a href="#" data-cat="all" class="active">Todos</a>
+          <a href="#" data-cat="vinilos">Vinilos</a>
+          <a href="#" data-cat="cds">CDs</a>
+          <a href="#" data-cat="guitarras">Guitarras</a>
+          <a href="#" data-cat="amplificadores">Amplificadores</a>
+        </nav>
+      </div>
+    </header>
+    <div id="loginModal" class="modal-bg">
+  <div class="modal">
+    <h2>Crear cuenta</h2>
+
+    <label>Nombre</label>
+    <input type="text" id="nombreRegistro">
+
+    <label>Email</label>
+    <input type="email" id="emailRegistro">
+
+    <label>Contraseña</label>
+    <input type="password" id="passRegistro">
+
+    <button id="registrarBtn">Registrarse</button>
+    <button class="close-btn" onclick="cerrarLogin()">Cerrar</button>
+  </div>
+</div>
+
+    <main class="container">
+      <div class="grid">
+        <section>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 10px;
+            "
+          >
+            <h2 style="margin: 0; color: var(--accent)">Productos</h2>
+            <div class="muted">
+              Mostrando <span id="shownCount">0</span> productos
+            </div>
+          </div>
+
+          <div class="products" id="productsList" aria-live="polite"></div>
+        </section>
+
+        <aside>
+          <div class="card">
+            <h3>Carrito</h3>
+            <p class="muted">Resumen rápido</p>
+            <div style="display: flex; gap: 8px; margin-top: 8px">
+              <button id="openCartBtn" class="btn">Abrir carrito</button>
+              <button
+                id="clearCartBtn"
+                class="btn"
+                style="
+                  background: transparent;
+                  border: 1px solid rgba(255, 255, 255, 0.04);
+                "
+              >
+                Vaciar
+              </button>
+            </div>
+          </div>
+
+          <div style="height: 12px"></div>
+
+          <div class="card">
+            <h4>Detalles POO</h4>
+            <p class="muted">
+              Clases: <strong>Producto</strong>, <strong>Carrito</strong>,
+              <strong>Tienda</strong>.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+      <h3>Tu carrito</h3>
+      <div class="cart-items" id="cartItems"></div>
+      <div style="margin-top: 12px">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+          "
+        >
+          <strong>Total:</strong><strong id="cartTotal">$0</strong>
+        </div>
+        <button id="checkoutBtn" class="btn" style="width: 100%">
+          Pagar (simulado)
+        </button>
+      </div>
+    </aside>
+
+    <footer>
+      <div class="container">
+        <small
+          >© Sobreritualia — Tienda de formato físico. Identidad retro</small
+        >
+      </div>
+    </footer>
+
+    <script>
+      // -----------------
+      // Clases POO
+      // -----------------
+      class Producto {
+        #id;
+        #titulo;
+        #categoria;
+        #precio;
+        #img;
+        constructor({ id, titulo, categoria, precio, img }) {
+          this.#id = id;
+          this.#titulo = titulo;
+          this.#categoria = categoria;
+          this.#precio = precio;
+          this.#img = img;
+        }
+        get id() {
+          return this.#id;
+        }
+        get titulo() {
+          return this.#titulo;
+        }
+        set titulo(v) {
+          if (typeof v === "string") this.#titulo = v;
+        }
+        get categoria() {
+          return this.#categoria;
+        }
+        get precio() {
+          return this.#precio;
+        }
+        set precio(v) {
+          this.#precio = Number(v) || 0;
+        }
+        get img() {
+          return this.#img;
+        }
+        toJSON() {
+          return {
+            id: this.#id,
+            titulo: this.#titulo,
+            categoria: this.#categoria,
+            precio: this.#precio,
+            img: this.#img,
+          };
+        }
+      }
+
+      class Carrito {
+        #items = new Map(); // id => {producto, cantidad}
+        constructor() {
+          this.load();
+        }
+        add(producto, cantidad = 1) {
+          const id = producto.id;
+          const entry = this.#items.get(id) || { producto, cantidad: 0 };
+          entry.cantidad += cantidad;
+          if (entry.cantidad < 1) entry.cantidad = 1;
+          this.#items.set(id, entry);
+          this.save();
+        }
+        remove(productoId) {
+          this.#items.delete(productoId);
+          this.save();
+        }
+        updateQty(productoId, qty) {
+          if (this.#items.has(productoId)) {
+            const e = this.#items.get(productoId);
+            e.cantidad = Math.max(0, Math.floor(qty));
+            if (e.cantidad === 0) this.#items.delete(productoId);
+            this.save();
+          }
+        }
+        clear() {
+          this.#items.clear();
+          this.save();
+        }
+        get items() {
+          return Array.from(this.#items.values()).map((e) => ({
+            producto: e.producto,
+            cantidad: e.cantidad,
+          }));
+        }
+        get total() {
+          return this.items.reduce(
+            (s, it) => s + it.producto.precio * it.cantidad,
+            0
+          );
+        }
+        save() {
+          localStorage.setItem(
+            "sobreritualia_cart",
+            JSON.stringify(
+              this.items.map((i) => ({ id: i.producto.id, q: i.cantidad }))
+            )
+          );
+        }
+        load() {
+          const raw = localStorage.getItem("sobreritualia_cart");
+          if (!raw) return;
+          try {
+            const arr = JSON.parse(raw);
+            arr.forEach((a) => {
+              // productos serán resueltos por la tienda al cargar
+              this.#items.set(a.id, {
+                producto: {
+                  id: a.id,
+                  titulo: "(cargando...)",
+                  precio: 0,
+                  img: "",
+                },
+                cantidad: a.q,
+              });
+            });
+          } catch (e) {
+            console.warn("Cart load error", e);
+          }
+        }
+      }
+
+      class Tienda {
+        #productos = [];
+        constructor(initial = []) {
+          this.#productos = initial.map((p) => new Producto(p));
+        }
+        get productos() {
+          return this.#productos;
+        }
+        buscar(q, categoria = "all") {
+          q = (q || "").toLowerCase();
+          return this.#productos.filter(
+            (p) =>
+              (categoria === "all" || p.categoria === categoria) &&
+              (p.titulo.toLowerCase().includes(q) ||
+                p.categoria.toLowerCase().includes(q))
+          );
+        }
+        getById(id) {
+          return this.#productos.find((p) => p.id === id);
+        }
+        toJSON() {
+          return this.#productos.map((p) => p.toJSON());
+        }
+      }
+
+      // -----------------
+      // Instancias y UI
+      // -----------------
+      const sample = [
+        // Amplificadores
+        {
+          id: "amp1",
+          titulo: "Amplificador Guitarra Eléctrica Marshall MG50 CFX 50w",
+          categoria: "amplificadores",
+          precio: 276529,
+          img: "imagenes/ampli.jpg",
+          desc: 'Marshall MG50 CFX: combo 50W con efectos digitales (chorus, delay, reverb, phaser), parlante de 12" y el característico tono británico. Ideal para ensayo, estudio y escenarios pequeños.',
+        },
+        {
+          id: "amp2",
+          titulo: "Amplificador Fender Champion Series 50XL Combo 50w",
+          categoria: "amplificadores",
+          precio: 289999,
+          img: "imagenes/ampli2.jpg",
+          desc: "Fender Champion 50XL: 50W, 12 efectos digitales y múltiples modelos de amplificador integrados. Versátil para limpio Fender y distorsiones modernas.",
+        },
+        {
+          id: "amp3",
+          titulo: "Amplificador Orange Acústico AC30 30w a Batería",
+          categoria: "amplificadores",
+          precio: 310000,
+          img: "imagenes/ampli3.jpg",
+          desc: "Orange AC30 acústico: amplificador portátil de 30W con funcionamiento a batería, sonido cálido y enfoque en reproducción fiel de guitarras acústicas.",
+        },
+        {
+          id: "amp4",
+          titulo: "Amplificador Guitarra Acústica Ross A25W Ideal Karaoke",
+          categoria: "amplificadores",
+          precio: 145000,
+          img: "imagenes/ampli5.jpeg",
+          desc: "Ross A25W: opción económica para acústicas y karaoke, con entrada de micrófono y controles sencillos. Portable y práctico para uso doméstico.",
+        },
+        {
+          id: "amp5",
+          titulo: "Amplificador Laney de Bajo LX15BRD Rojo 15W",
+          categoria: "amplificadores",
+          precio: 248876,
+          img: "imagenes/ampli6.jpeg",
+          desc: "Laney LX15BRD: combo compacto para bajo, 15W, ecualizador de 3 bandas, entrada auxiliar y salida para auriculares. Perfecto para práctica en casa.",
+        },
+
+        // Bajos
+        {
+          id: "bass1",
+          titulo: "Fender American Professional II Precision Bass",
+          categoria: "guitarras",
+          precio: 850000,
+          img: "imagenes/bajo.jpg",
+          desc: "Fender American Professional II Precision Bass: bajo profesional con pickups V-Mod II, cómodo perfil de mástil y tono profundo y articulado para estudio y escenario.",
+        },
+        {
+          id: "bass2",
+          titulo: "Bajo eléctrico Hofner Ignition Club",
+          categoria: "guitarras",
+          precio: 420000,
+          img: "imagenes/bajo2.jpg",
+          desc: "Höfner Ignition Club Bass: bajo semi-hueco con timbre cálido y ligero, ideal para estilos vintage, pop e indie.",
+        },
+        {
+          id: "bass3",
+          titulo: "Italia Maranello Classic Bass",
+          categoria: "guitarras",
+          precio: 390000,
+          img: "imagenes/bajo3.jpg",
+          desc: "Italia Maranello Classic Bass: diseño retro, cuerpo resonante y tono versátil con buen sustain y presencia en mezcla.",
+        },
+
+        // CDs
+        {
+          id: "cd1",
+          titulo: "Nirvana – In Utero (CD)",
+          categoria: "cds",
+          precio: 9500,
+          img: "imagenes/cds.jpg",
+          desc: "In Utero (Nirvana): crudo, directo y emocional. Incluye temas icónicos como “Heart-Shaped Box”. Imprescindible para coleccionistas de grunge.",
+        },
+        {
+          id: "cd2",
+          titulo: "Nirvana – Nevermind",
+          categoria: "cds",
+          precio: 9800,
+          img: "imagenes/cds2.jpg",
+          desc: "Nevermind (Nirvana): álbum seminal con “Smells Like Teen Spirit”. Fundamental en cualquier colección de rock.",
+        },
+        {
+          id: "cd3",
+          titulo: "Chase Atlantic – Edición Especial (CD)",
+          categoria: "cds",
+          precio: 11000,
+          img: "imagenes/cds3.jpg",
+          desc: "Chase Atlantic edición especial: lanzamiento con arte exclusivo. Sonido que mezcla R&B alternativo y electrónica.",
+        },
+        {
+          id: "cd4",
+          titulo: "Metallica – Ride the Lightning (CD)",
+          categoria: "cds",
+          precio: 12500,
+          img: "imagenes/cds4.jpg",
+          desc: "Ride the Lightning (Metallica): clásico del thrash metal con cortes como “Fade to Black”. Alta presencia en cualquier discoteca metalera.",
+        },
+        {
+          id: "cd5",
+          titulo: "KISS – The Very Best of KISS (CD)",
+          categoria: "cds",
+          precio: 10000,
+          img: "imagenes/cds5.jpg",
+          desc: "The Very Best of KISS: recopilatorio con los mayores éxitos de la banda. Ideal para nuevos oyentes y coleccionistas.",
+        },
+        {
+          id: "cd6",
+          titulo: "Black Sabbath – Cross Purposes (CD)",
+          categoria: "cds",
+          precio: 11500,
+          img: "imagenes/cds6.jpg",
+          desc: "Cross Purposes (Black Sabbath): álbum potente con riffs oscuros y atmósferas pesadas, excelente para amantes del metal clásico.",
+        },
+
+        // Guitarras
+        {
+          id: "g1",
+          titulo: "Guitarra clásica Alhambra 10 Premier",
+          categoria: "guitarras",
+          precio: 520000,
+          img: "imagenes/criolla.jpg",
+          desc: "Alhambra 10 Premier: guitarra clásica de alta gama con maderas seleccionadas, tonalidad equilibrada y gran proyección. Recomendado para intérpretes avanzados.",
+        },
+        {
+          id: "g2",
+          titulo: "Guitarra acústica Epiphone Starling Ebony",
+          categoria: "guitarras",
+          precio: 180000,
+          img: "imagenes/criolla2.jpg",
+          desc: "Epiphone Starling: acústica con acabado ébano, cómoda y con sonido equilibrado. Excelente relación calidad-precio para principiantes y aficionados.",
+        },
+        {
+          id: "g3",
+          titulo: "Guitarra acústica Martin 000-28",
+          categoria: "guitarras",
+          precio: 820000,
+          img: "imagenes/criollafondo.jpg",
+          desc: "Martin 000-28: construcción premium, claridad tonal y respuesta articulada; un instrumento de referencia para profesionales.",
+        },
+        {
+          id: "g4",
+          titulo: "Guitarra eléctrica Hagstrom H-II",
+          categoria: "guitarras",
+          precio: 250000,
+          img: "imagenes/electricas.jpg",
+          desc: "Hagstrom H-II: guitarra eléctrica versátil con estética retro y sonido que abarca desde tonos limpios hasta overdrives clásicos.",
+        },
+        {
+          id: "g5",
+          titulo: "Gibson SG Standard",
+          categoria: "guitarras",
+          precio: 950000,
+          img: "imagenes/electrica2.jpg",
+          desc: "Gibson SG Standard: ligera, con gran sustain y un carácter rockero contundente. Ideal para riffs y solos potentes.",
+        },
+        {
+          id: "g6",
+          titulo: "Gibson Les Paul Standard",
+          categoria: "guitarras",
+          precio: 1100000,
+          img: "imagenes/electrica3.jpg",
+          desc: "Gibson Les Paul Standard: una leyenda con tono grueso, sustain prolongado y construcción sólida. Preferida por músicos profesionales.",
+        },
+
+        // Vinilos
+        {
+          id: "v2",
+          titulo: "Agua – Los Piojos (Vinilo)",
+          categoria: "vinilos",
+          precio: 22000,
+          img: "imagenes/vinilo2.jpeg",
+          desc: "Agua (Los Piojos): vinilo emblemático con mezcla de rock y música popular argentina. Excelente edición para coleccionistas.",
+        },
+        {
+          id: "v4",
+          titulo: "Load – Metallica (Vinilo)",
+          categoria: "vinilos",
+          precio: 25000,
+          img: "imagenes/vinilo4.png",
+          desc: "Load (Metallica): álbum donde la banda explora nuevos horizontes sonoros. Edición en vinilo de gran valor para fans.",
+        },
+        {
+          id: "v6",
+          titulo: "Highway to Hell – AC/DC (Vinilo)",
+          categoria: "vinilos",
+          precio: 23000,
+          img: "imagenes/vinilo6.png",
+          desc: "Highway to Hell (AC/DC): un clásico indiscutible con energía pura y guitarras potentes. Vinilo imprescindible.",
+        },
+        {
+          id: "v7",
+          titulo: "Yo te avisé!! – Los Fabulosos Cadillacs (Vinilo)",
+          categoria: "vinilos",
+          precio: 20000,
+          img: "imagenes/vinilo7.jpeg",
+          desc: "Yo te avisé!! (Los Fabulosos Cadillacs): mezcla de ska y rock con identidad latina. Perfecto para colecciones regionales.",
+        },
+        {
+          id: "v8",
+          titulo: "La lengua popular – Andrés Calamaro (Vinilo)",
+          categoria: "vinilos",
+          precio: 21000,
+          img: "imagenes/vinilo8.png",
+          desc: "La lengua popular (Andrés Calamaro): disco íntimo y potente, ideal para escuchar en vinilo por su calidez sonora.",
+        },
+        {
+          id: "v9",
+          titulo: "Oktubre – Patricio Rey y Los Redonditos de Ricota (Vinilo)",
+          categoria: "vinilos",
+          precio: 24000,
+          img: "imagenes/vinilo9.jpeg",
+          desc: "Oktubre (Patricio Rey y Los Redonditos): álbum histórico del rock argentino. Edición para coleccionistas y melómanos.",
+        },
+      ];
+
+      const tienda = new Tienda(sample);
+      const carrito = new Carrito();
+
+      // After carrito loaded placeholder items, reconcile with store products
+      function reconcileCart() {
+        const raw = localStorage.getItem("sobreritualia_cart");
+        if (!raw) return;
+        try {
+          const arr = JSON.parse(raw);
+          carrito.clear();
+          arr.forEach((a) => {
+            const prod = tienda.getById(a.id);
+            if (prod) carrito.add(prod, a.q);
+          });
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+      reconcileCart();
+
+      const productsList = document.getElementById("productsList");
+      const shownCount = document.getElementById("shownCount");
+      const cartCount = document.getElementById("cartCount");
+      const cartItemsEl = document.getElementById("cartItems");
+      const cartTotalEl = document.getElementById("cartTotal");
+      const cartDrawer = document.getElementById("cartDrawer");
+
+      function renderProducts(list) {
+        productsList.innerHTML = "";
+        list.forEach((p) => {
+          const el = document.createElement("div");
+          el.className = "card";
+          el.innerHTML = `
+          <div class="product-img">
+            <img src="${p.img}" alt="${
+            p.titulo
+          }" style="width:100%;height:100%;object-fit:cover;border-radius:6px">
+          </div>
+          <div class="product-title">${p.titulo}</div>
+          <div class="product-meta">${p.categoria.toUpperCase()}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">$${p.precio}</div>
+            <button class="btn" data-id="${p.id}">Agregar</button>
+          </div>
+        `;
+          productsList.appendChild(el);
+        });
+        shownCount.textContent = list.length;
+        // attach handlers
+        productsList.querySelectorAll("button.btn").forEach((b) =>
+          b.addEventListener("click", () => {
+            const id = b.getAttribute("data-id");
+            const prod = tienda.getById(id);
+            if (prod) {
+              carrito.add(prod, 1);
+              renderCart();
+            }
+          })
+        );
+      }
+
+      function renderCart() {
+        cartItemsEl.innerHTML = "";
+        const items = carrito.items;
+        if (items.length === 0) {
+          cartItemsEl.innerHTML = '<div class="muted">Carrito vacío</div>';
+        }
+        items.forEach((it) => {
+          const row = document.createElement("div");
+          row.className = "cart-item";
+          row.innerHTML = `
+          <div style="flex:1">
+            <div style="font-weight:600">${it.producto.titulo}</div>
+            <div class="muted">$${
+              it.producto.precio
+            } x <input type="number" min="0" value="${it.cantidad}" data-id="${
+            it.producto.id
+          }" style="width:60px;margin-left:6px" /></div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:700">$${
+              it.producto.precio * it.cantidad
+            }</div>
+            <button class="icon-btn" data-remove="${
+              it.producto.id
+            }">Eliminar</button>
+          </div>
+        `;
+          cartItemsEl.appendChild(row);
+        });
+        // qty handlers
+        cartItemsEl.querySelectorAll("input[type=number]").forEach((inp) =>
+          inp.addEventListener("change", () => {
+            const id = inp.getAttribute("data-id");
+            const q = Number(inp.value);
+            carrito.updateQty(id, q);
+            renderCart();
+          })
+        );
+        cartItemsEl.querySelectorAll("button[data-remove]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            carrito.remove(btn.getAttribute("data-remove"));
+            renderCart();
+          })
+        );
+
+        cartTotalEl.textContent = "$" + carrito.total;
+        cartCount.textContent = carrito.items.reduce(
+          (s, it) => s + it.cantidad,
+          0
+        );
+      }
+
+      // Initial render
+      renderProducts(tienda.productos);
+      renderCart();
+
+      // Search and categories
+      document.getElementById("searchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = document.getElementById("searchInput").value;
+        const activeCat = document
+          .querySelector("nav.categories a.active")
+          .getAttribute("data-cat");
+        renderProducts(tienda.buscar(q, activeCat));
+      });
+      document.querySelectorAll("nav.categories a").forEach((a) =>
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          document
+            .querySelectorAll("nav.categories a")
+            .forEach((x) => x.classList.remove("active"));
+          a.classList.add("active");
+          const cat = a.getAttribute("data-cat");
+          const q = document.getElementById("searchInput").value;
+          renderProducts(tienda.buscar(q, cat));
+        })
+      );
+
+      // Cart drawer toggles
+      document.getElementById("cartBtn").addEventListener("click", () => {
+        cartDrawer.classList.add("open");
+        cartDrawer.setAttribute("aria-hidden", "false");
+      });
+      document.getElementById("openCartBtn").addEventListener("click", () => {
+        cartDrawer.classList.add("open");
+        cartDrawer.setAttribute("aria-hidden", "false");
+      });
+      // close by clicking outside (simple)
+      document.addEventListener("click", (e) => {
+        if (
+          !document.getElementById("cartDrawer").contains(e.target) &&
+          !document.getElementById("cartBtn").contains(e.target) &&
+          cartDrawer.classList.contains("open")
+        ) {
+          cartDrawer.classList.remove("open");
+          cartDrawer.setAttribute("aria-hidden", "true");
+        }
+      });
+
+      document.getElementById("clearCartBtn").addEventListener("click", () => {
+        if (confirm("Vaciar carrito?")) {
+          carrito.clear();
+          renderCart();
+        }
+      });
+
+      document.getElementById("checkoutBtn").addEventListener("click", () => {
+        if (carrito.items.length === 0) {
+          alert("Tu carrito está vacío");
+          return;
+        }
+        // Simulate purchase
+        const nombre = prompt("Ingrese su nombre para la compra (simulada):");
+        if (!nombre) return;
+        // Aquí podríamos crear una clase Usuario/Pedido; por simplicidad guardamos un registro en localStorage
+        const pedido = {
+          cliente: nombre,
+          items: carrito.items,
+          total: carrito.total,
+          fecha: new Date().toISOString(),
+        };
+        const hist = JSON.parse(
+          localStorage.getItem("sobreritualia_orders") || "[]"
+        );
+        hist.unshift(pedido);
+        localStorage.setItem("sobreritualia_orders", JSON.stringify(hist));
+        alert("Compra simulada realizada. Gracias " + nombre + "!");
+        carrito.clear();
+        renderCart();
+        cartDrawer.classList.remove("open");
+      });
+
+      // Accessibility: keyboard close drawer with Escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          cartDrawer.classList.remove("open");
+          cartDrawer.setAttribute("aria-hidden", "true");
+        }
+      });
+      const loginModal = document.getElementById("loginModal");
+const accountBtn = document.getElementById("accountBtn");
+
+accountBtn.onclick = () => {
+  loginModal.style.display = "flex";
+};
+
+function cerrarLogin() {
+  loginModal.style.display = "none";
+}
+
+document.getElementById("registrarBtn").onclick = () => {
+  let nombre = document.getElementById("nombreRegistro").value;
+  let email = document.getElementById("emailRegistro").value;
+  let pass = document.getElementById("passRegistro").value;
+
+  if (!nombre || !email || !pass) {
+    alert("Completá todos los campos.");
+    return;
+  }
+
+  alert("Cuenta creada: " + nombre);
+  cerrarLogin();
+};
+    </script>
+  </body>
+</html>
